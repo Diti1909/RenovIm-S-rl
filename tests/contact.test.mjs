@@ -23,6 +23,12 @@ function request(p,files=[],origin='https://renovim.diti1909.chatgpt.site',addre
 let checks=0;async function status(req,expected){assert.equal((await POST(req)).status,expected);checks++}
 for(const clientType of ['Particulier / Propriétaire','Gérance immobilière','Entreprise / Professionnel','Architecte','Autre']){await status(request(input({clientType})),201);assert.ok(lastMail.subject.startsWith('['));assert.ok(lastMail.html.includes('&lt;script&gt;'));assert.ok(!lastMail.html.includes('<script>'));assert.ok(lastMail.text.includes('\nDeuxième ligne'))}
 await status(request(input({reason:'Demande de renseignements'})),201);
+for (const service of ['Peinture','Plâtrerie','Rénovation','Je ne sais pas encore','Plusieurs prestations','Autre / Je ne sais pas encore']) {
+ await status(request(input({service})),201);
+ assert.ok(lastMail.text.includes(service));
+}
+await status(request(input({service:'Non pris en charge'})),400);
+
 assert.throws(()=>validateEnquiry(input({contactMethod:'Par WhatsApp'})));checks++;
 await status(request(input({contactMethod:'Par WhatsApp',phone:'+41780000000'})),201);assert.ok(lastMail.html.includes('https://wa.me/41780000000'));
 await status(request(input({name:''})),400);await status(request(input({email:'bad\r\nbcc:other@example.com'})),400);await status(request(input({website:'bot'})),400);await status(request(input(),[],'https://evil.example'),403);

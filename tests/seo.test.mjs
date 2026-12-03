@@ -130,6 +130,10 @@ try {
   assert.match(query.replaceAll("<!-- -->", ""), /Étape 1 sur 2/);
   assert.match(query, /<textarea[^>]+name="description"/);
   assert.match(query, /Ajouter une localité, une date ou des photos/);
+  const services = [...query.matchAll(/<input[^>]+type="radio"[^>]+name="service"[^>]+value="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(services, ['Peinture','Plâtrerie','Rénovation','Je ne sais pas encore']);
+  assert.match(query, /Une pièce à rénover ou plusieurs travaux à combiner/);
+
   assert.doesNotMatch(query, /Étape 1 sur 3/);
   const homepage = await (await fetch(base)).text();
   assert.match(homepage, /Peinture, plâtrerie et<br\/><em>rénovation à Lausanne\./);

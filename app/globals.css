@@ -77,3 +77,5 @@ header{position:sticky;top:0;box-shadow:0 3px 15px #28282505}.hero-actions{displ
 
 .quote-details{margin:0 0 1.25rem;border-bottom:1px solid var(--line);padding-bottom:.85rem}.quote-details summary{cursor:pointer;font-weight:600;line-height:1.5}.quote-details[open] summary{margin-bottom:1rem}
 @media(max-width:800px){.hero h1{font-size:clamp(34px,7.6vw,60px)}.contact-layout{padding-top:36px}.contact-layout aside>.location,.contact-direct>p{display:none}.contact-direct{margin:16px 0 24px}}
+
+.project-options .option-help{display:block;font-size:12px;font-weight:400;line-height:1.25;margin-top:6px}
